@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Hent nyheter og vær
@@ -28,6 +28,13 @@ jobs:
         with:
           path: public
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Vent litt hvis GitHub hikket
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Hold tidsplanen i live (GitHub stopper den ellers etter 60 dager uten endringer)
         if: github.event_name == 'schedule'
