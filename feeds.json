@@ -1,0 +1,37 @@
+{
+  "_hjelp": "Legg til, fjern eller endre kilder her. Er det flere url-er i en feed, brukes den første som svarer. kat: innenriks, utenriks, okonomi, kultur, sport, viten",
+  "kilder": [
+    { "id": "nrk", "navn": "NRK", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.nrk.no/toppsaker.rss", "https://www.nrk.no/norge/toppsaker.rss"] },
+      { "kat": "utenriks", "url": ["https://www.nrk.no/urix/toppsaker.rss"] },
+      { "kat": "sport", "url": ["https://www.nrk.no/sport/toppsaker.rss"] },
+      { "kat": "kultur", "url": ["https://www.nrk.no/kultur/toppsaker.rss"] },
+      { "kat": "innenriks", "url": ["https://www.nrk.no/tromsogfinnmark/toppsaker.rss"] } ] },
+    { "id": "vg", "navn": "VG", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.vg.no/rss/feed/", "https://www.vg.no/rss/feed/?format=rss"] } ] },
+    { "id": "dagbladet", "navn": "Dagbladet", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.dagbladet.no/?lab_viewport=rss", "https://www.dagbladet.no/rss"] } ] },
+    { "id": "aftenposten", "navn": "Aftenposten", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.aftenposten.no/rss", "https://www.aftenposten.no/rss/"] } ] },
+    { "id": "tv2", "navn": "TV 2", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.tv2.no/rss/nyheter", "https://www.tv2.no/rss"] },
+      { "kat": "sport", "url": ["https://www.tv2.no/rss/sport"] } ] },
+    { "id": "nettavisen", "navn": "Nettavisen", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.nettavisen.no/service/rich-rss", "https://www.nettavisen.no/rss"] } ] },
+    { "id": "e24", "navn": "E24", "feeds": [
+      { "kat": "okonomi", "url": ["https://e24.no/rss2/", "https://e24.no/rss"] } ] },
+    { "id": "dn", "navn": "Dagens Næringsliv", "feeds": [
+      { "kat": "okonomi", "url": ["https://services.dn.no/api/feed/rss/", "https://www.dn.no/rss"] } ] },
+    { "id": "ifinnmark", "navn": "iFinnmark", "feeds": [
+      { "kat": "innenriks", "url": ["https://www.ifinnmark.no/service/rich-rss"] } ] },
+    { "id": "forskning", "navn": "Forskning.no", "feeds": [
+      { "kat": "viten", "url": ["https://www.forskning.no/?lab_viewport=rss"] } ] },
+    { "id": "tu", "navn": "Teknisk Ukeblad", "feeds": [
+      { "kat": "viten", "url": ["https://www.tu.no/rss", "https://www.tu.no/?lab_viewport=rss"] } ] }
+  ],
+  "steder": [
+    ["Oslo", 59.91, 10.75], ["Kristiansand", 58.15, 8.0], ["Stavanger", 58.97, 5.73], ["Bergen", 60.39, 5.32],
+    ["Ålesund", 62.47, 6.15], ["Lillehammer", 61.12, 10.47], ["Trondheim", 63.43, 10.4], ["Bodø", 67.28, 14.4],
+    ["Tromsø", 69.65, 18.96], ["Alta", 69.97, 23.27], ["Vadsø", 70.07, 29.75], ["Longyearbyen", 78.22, 15.64]
+  ]
+}
