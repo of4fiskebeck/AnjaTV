@@ -14,9 +14,13 @@ Deretter henter GitHub nyheter omtrent hvert kvarter (GitHub kan være noe forsi
 ## Bruk
 
 - Trykk en overskrift, eller tast tre sifre. Sveip eller bruk piltastene for å bla.
-- 100 forside, 101 siste nytt, 110 innenriks, 140 utenriks, 160 økonomi, 180 kultur, 200 sport, 230 viten, 300 vær, 400 kilder
+- 100 forside, 101 siste nytt, 110 innenriks, 140 utenriks, 160 økonomi, 180 kultur, 200 sport, 230 viten, 300 vær, 400 kilder, 500 dagens Anja
 - Side 400 viser hvilke kilder som svarte sist.
 - Mobil: **Del → Legg til på Hjem-skjerm**.
+
+## Dagens Anja
+
+Sitatene ligger i `public/anja.js`: ett per dag, med egne for faste dager.
 
 ## Endre kilder
 

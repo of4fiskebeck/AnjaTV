@@ -76,10 +76,12 @@ function logo() { // blokkgrafikk, slik tekst-TV tegnet store bokstaver
   return `<svg width="640" height="110" viewBox="0 0 640 110" style="top:34px" role="img" aria-label="ANJA TV">${r}</svg>`;
 }
 function forside(saker) {
-  const rader = [{ r: 1, svg: logo() }]; let r = 5;
-  for (const s of topp(saker, 5)) {
+  const rader = [{ r: 1, svg: logo() }, { r: 5, deler: [d(' DAGENS ANJA'.padEnd(36), W, { b: '#c0008a', til: 500 }), d('500 ', Y, { b: '#c0008a', til: 500 })] }];
+  bryt(dagensSitat(Date.now()), 38).slice(0, 3).forEach((l, i) => rader.push({ r: 6 + i, deler: [d((' ' + l).padEnd(BR), '#ff8ad8', { til: 500 })] }));
+  let r = 10;
+  for (const s of topp(saker, 3)) {
     const l = kutt(bryt(s.tittel, 34), 2);
-    l.forEach((t, i) => rader.push({ r: r + i, deler: [d((' ' + t).padEnd(36), r % 4 === 1 ? W : C, { til: s.side }), d(i === l.length - 1 ? String(s.side) : '   ', Y, { til: s.side })] }));
+    l.forEach((t, i) => rader.push({ r: r + i, deler: [d((' ' + t).padEnd(36), r % 4 === 2 ? W : C, { til: s.side }), d(i === l.length - 1 ? String(s.side) : '   ', Y, { til: s.side })] }));
     r += 2;
   }
   const inn = [['Siste nytt', 101], ['Sport', 200], ['Innenriks', 110], ['Viten', 230], ['Utenriks', 140], ['Været nå', 300], ['Økonomi', 160], ['I morgen', 301], ['Kultur', 180], ['Kilder', 400]];
@@ -88,10 +90,36 @@ function forside(saker) {
   rader.push({ r: 23, deler: [d(` Oppdatert ${dato(data.oppdatert)} kl ${kl(data.oppdatert)}`, M)] });
   return [rader];
 }
-// Forsiden: nyeste sak fra ulike kilder, så ikke én avis tar alt
+// Forsiden: nyeste sak fra ulike kilder, og samme hendelse bare én gang
+const stikkord = s => new Set((enkel(s.tittel).toLowerCase().match(/[a-zæøåé]{5,}/g) || []).map(o => o.slice(0, 6)));
 function topp(saker, n) {
-  const sett = new Set(), a = saker.filter(s => s.kat !== 'viten' && !sett.has(s.kilde) && sett.add(s.kilde));
-  return [...a, ...saker.filter(s => !a.includes(s))].slice(0, n);
+  const ut = [], kilder = new Set();
+  const ny = s => { const o = stikkord(s); return !ut.some(u => [...stikkord(u)].filter(x => o.has(x)).length >= 2); };
+  const aktuelle = saker.filter(s => s.kat !== 'viten');
+  for (const s of aktuelle) if (ut.length < n && !kilder.has(s.kilde) && ny(s)) { kilder.add(s.kilde); ut.push(s); }
+  for (const s of aktuelle) if (ut.length < n && !ut.includes(s) && ny(s)) ut.push(s);
+  return ut;
+}
+
+/* ---------- dagens Anja ---------- */
+const fDel = oslo({ year: 'numeric', month: 'numeric', day: 'numeric' });
+function dagensSitat(t) { // samme sitat hele døgnet, nytt ved midnatt norsk tid
+  const p = Object.fromEntries(fDel.formatToParts(t).map(x => [x.type, +x.value]));
+  const a = window.ANJA || { dager: {}, sitater: ['Anja er best.'] }, nr = Math.floor(Date.UTC(p.year, p.month - 1, p.day) / 864e5);
+  return a.dager[`${p.month}-${p.day}`] || a.sitater[nr % a.sitater.length];
+}
+const HJERTE = ['01100110', '11111111', '11111111', '11111111', '01111110', '00111100', '00011000'];
+function anja() { // i dag og de seks siste dagene
+  const h = 34 * 6, b = 26, x0 = (640 - 8 * b * 1.15) / 2; let g = '';
+  HJERTE.forEach((l, y) => [...l].forEach((p, x) => { if (p === '1') g += `<rect x="${x0 + x * b * 1.15}" y="${y * 29}" width="${b * 1.15 - 1}" height="28" fill="${R}"/>`; }));
+  const svg = `<svg width="640" height="${h}" viewBox="0 0 640 ${h}" style="top:${34 * 4}px" role="img" aria-label="Hjerte">${g}</svg>`;
+  return [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const t = Date.now() - i * 864e5, rader = [tittelrad(1, 'DAGENS ANJA', W, '#c0008a'), { r: 4, svg }]; let r = 12;
+    bryt(dagensSitat(t), 32).forEach(l => { rader.push({ r, dobbel: true, deler: [d(' '.repeat(Math.floor((BR - l.length) / 2)) + l, Y)] }); r += 2; });
+    const dag = i === 0 ? 'I dag' : i === 1 ? 'I går' : dato(t);
+    rader.push({ r: 21, deler: [d(' '.repeat(Math.floor((BR - dag.length) / 2)) + dag, C)] });
+    return rader;
+  });
 }
 
 /* ---------- vær ---------- */
@@ -128,6 +156,7 @@ function bygg() {
   alle.sort((a, b) => (b.tid || 0) - (a.tid || 0));
   sider[100] = { lag: () => forside(alle) };
   sider[101] = { lag: () => liste(alle.slice(0, 48), 'SISTE NYTT', W, '#c00000') };
+  sider[500] = { lag: anja };
   sider[300] = { lag: () => vaer('naa', 'VÆRET NÅ', 'Temperatur og vind') };
   sider[301] = { lag: () => vaer('imorgen', 'VÆRET I MORGEN', 'Varsel for midt på dagen') };
   data.kilder.forEach((k, i) => { sider[401 + i] = { lag: () => liste(alle.filter(s => s.kilde === k.id), k.navn.toUpperCase(), K, C) }; });
@@ -164,7 +193,11 @@ function tegn() {
   if (deler.length > 1) { const s = skjerm.children[ut.length - 2].children; s[0].onclick = () => bla(-1); s[2].onclick = () => bla(1); s[0].style.cursor = s[2].style.cursor = 'pointer'; }
   hode(); document.title = `${side} – AnjaTV`;
 }
+let dagNaa = '';
 function hode() {
+  const idag = fDel.format(Date.now());
+  if (dagNaa && dagNaa !== idag) { dagNaa = idag; return tegn(); }
+  dagNaa = idag;
   const nr = $('#nr'), ur = $('#ur'); if (!nr) return;
   nr.textContent = 'P' + (inntasting ? inntasting.padEnd(3, '-') : side) + ' ' + String(rull || side).padStart(4);
   nr.style.color = inntasting ? Y : W;
